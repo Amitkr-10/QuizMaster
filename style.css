@@ -1,0 +1,273 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --muted: #94a3b8;
+  --text: #e5e7eb;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --success: #10b981;
+  --danger: #ef4444;
+  --border: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #1e293b, var(--bg));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 760px;
+}
+
+.card {
+  background: rgba(17, 24, 39, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.quiz-info {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  color: #cbd5e1;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.progress-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.right-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.streak-text {
+  margin: 0;
+  color: #facc15;
+  font-weight: 700;
+}
+
+.timer-wrap {
+  margin: 0;
+  color: #bfdbfe;
+  font-size: 0.95rem;
+}
+
+.timer {
+  font-weight: 700;
+  min-width: 34px;
+  text-align: right;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #1f2937;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  transition: width 0.2s ease;
+}
+
+.question-text {
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.options-container {
+  display: grid;
+  gap: 12px;
+}
+
+.option-btn {
+  width: 100%;
+  border: 1px solid #334155;
+  background: #0b1220;
+  color: var(--text);
+  text-align: left;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: transform 0.08s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: #60a5fa;
+  transform: translateY(-1px);
+}
+
+.option-btn.selected {
+  border-color: #93c5fd;
+  background: #1d4ed8;
+}
+
+.option-btn.correct {
+  border-color: #34d399;
+  background: #064e3b;
+}
+
+.option-btn.wrong {
+  border-color: #fca5a5;
+  background: #7f1d1d;
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.95;
+}
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.feedback-text {
+  min-height: 24px;
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+.feedback-text.correct {
+  color: #34d399;
+}
+
+.feedback-text.wrong {
+  color: #fda4af;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  color: #fff;
+  background: #334155;
+}
+
+.btn-secondary:hover {
+  background: #475569;
+}
+
+.score-message {
+  color: #cbd5e1;
+}
+
+.badge-text {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1f2937;
+  color: #bae6fd;
+  font-weight: 700;
+}
+
+.result-stats {
+  border-top: 1px solid #243244;
+  border-bottom: 1px solid #243244;
+  padding: 14px 0;
+  margin: 14px 0 18px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 620px) {
+  .card {
+    padding: 20px;
+  }
+
+  .quiz-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .right-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .controls {
+    justify-content: stretch;
+  }
+
+  .controls .btn {
+    width: 100%;
+  }
+}

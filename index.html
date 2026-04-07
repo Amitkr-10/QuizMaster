@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Knowledge Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="start-screen" class="card screen active">
+      <h1>GK & Current Affairs Quiz</h1>
+      <p class="subtitle">20 questions. 15 seconds each. Can you beat your best score?</p>
+      <ul class="quiz-info">
+        <li>One question at a time</li>
+        <li>Answers lock after selection</li>
+        <li>Questions and options are randomized</li>
+      </ul>
+      <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+    </section>
+
+    <section id="quiz-screen" class="card screen">
+      <header class="quiz-header">
+        <p id="progress-text" class="progress-text">Question 1 of 20</p>
+        <div class="right-stats">
+          <p id="streak-text" class="streak-text">Streak: 0</p>
+          <p class="timer-wrap">Time: <span id="timer" class="timer">15s</span></p>
+        </div>
+      </header>
+
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <h2 id="question-text" class="question-text"></h2>
+      <div id="options-container" class="options-container"></div>
+
+      <p id="feedback-text" class="feedback-text"></p>
+
+      <div class="controls">
+        <button id="next-btn" class="btn btn-primary" disabled>Next Question</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="card screen">
+      <h2>Quiz Complete!</h2>
+      <p id="badge-text" class="badge-text"></p>
+      <p id="score-message" class="score-message"></p>
+      <div class="result-stats">
+        <p><strong>Total Questions:</strong> <span id="total-questions">20</span></p>
+        <p><strong>Correct Answers:</strong> <span id="correct-answers">0</span></p>
+        <p><strong>Final Score:</strong> <span id="final-score">0</span>%</p>
+        <p><strong>Best Score:</strong> <span id="best-score">0</span>%</p>
+      </div>
+      <button id="restart-btn" class="btn btn-secondary">Restart Quiz</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
